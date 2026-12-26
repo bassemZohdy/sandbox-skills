@@ -1,0 +1,144 @@
+{
+  "$comment": "External specs and images the skills name. 'python scripts/check_upstream.py --check-pins' confirms that each pin still appears in its files; without the option it also asks each source for news. Python packages and GitHub Actions are left to Dependabot.",
+  "reviewed": "2026-11-06",
+  "minReleaseAgeDays": 14,
+  "eolWarningDays": 120,
+  "sources": [
+    {
+      "id": "agentskills-spec",
+      "title": "Agent Skills SKILL.md specification",
+      "kind": "github-path",
+      "repo": "agentskills/agentskills",
+      "paths": [
+        "docs/specification.mdx"
+      ],
+      "affects": [
+        "all skills",
+        "scripts/check_skill_structure.py"
+      ],
+      "notes": "Frontmatter limits are enforced by check_agentskills_limits."
+    },
+    {
+      "id": "python-image",
+      "title": "Python sandbox image",
+      "kind": "docker",
+      "image": "library/python",
+      "tag": "3.13-slim",
+      "cycle": {
+        "product": "python",
+        "pinned": "3.13"
+      },
+      "pinned": "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+      "pins": [
+        {
+          "file": "plugin/skills/sandbox-run/scripts/sandbox_run.py",
+          "text": "python:3.13-slim@{pinned}"
+        },
+        {
+          "file": "plugin/skills/sandbox-run/references/images.md",
+          "text": "python:3.13-slim@{pinned}"
+        },
+        {
+          "file": "plugin/skills/sandbox-run/Containerfile",
+          "text": "python:3.13-slim@{pinned}"
+        }
+      ],
+      "affects": [
+        "sandbox-run"
+      ]
+    },
+    {
+      "id": "node-image",
+      "title": "Node sandbox image",
+      "kind": "docker",
+      "image": "library/node",
+      "tag": "24-slim",
+      "cycle": {
+        "product": "nodejs",
+        "pinned": "24"
+      },
+      "pinned": "sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9",
+      "pins": [
+        {
+          "file": "plugin/skills/sandbox-run/scripts/sandbox_run.py",
+          "text": "node:24-slim@{pinned}"
+        },
+        {
+          "file": "plugin/skills/sandbox-run/references/images.md",
+          "text": "node:24-slim@{pinned}"
+        }
+      ],
+      "affects": [
+        "sandbox-run"
+      ]
+    },
+    {
+      "id": "golang-image",
+      "title": "Go sandbox image",
+      "kind": "docker",
+      "image": "library/golang",
+      "tag": "1.26",
+      "cycle": {
+        "product": "go",
+        "pinned": "1.26"
+      },
+      "pinned": "sha256:cfa27959837144bf4649802ba38e59daffd0dd2a7994aa83daaf113285b0f551",
+      "pins": [
+        {
+          "file": "plugin/skills/sandbox-run/scripts/sandbox_run.py",
+          "text": "golang:1.26@{pinned}"
+        },
+        {
+          "file": "plugin/skills/sandbox-run/references/images.md",
+          "text": "golang:1.26@{pinned}"
+        }
+      ],
+      "affects": [
+        "sandbox-run"
+      ]
+    },
+    {
+      "id": "rust-image",
+      "title": "Rust sandbox image",
+      "kind": "docker",
+      "image": "library/rust",
+      "tag": "slim",
+      "pinned": "sha256:7eab7ce19273ce785e0ca7578bdf7bc1fcbae621775a8197379a04c9f6e03cd5",
+      "pins": [
+        {
+          "file": "plugin/skills/sandbox-run/scripts/sandbox_run.py",
+          "text": "rust:slim@{pinned}"
+        },
+        {
+          "file": "plugin/skills/sandbox-run/references/images.md",
+          "text": "rust:slim@{pinned}"
+        }
+      ],
+      "affects": [
+        "sandbox-run"
+      ]
+    }
+  ],
+  "links": {
+    "$comment": "External sources cited by the skills. The watch reports links that no longer resolve.",
+    "files": [
+      "plugin/skills/*/SKILL.md",
+      "plugin/skills/*/references/*.md",
+      "README.md",
+      "docs/*.md",
+      "plugin/skills/*/scripts/*.py"
+    ],
+    "ignore": [
+      "^https?://$",
+      "api[.]github[.]com/$",
+      "example\\.(com|org|net)",
+      "^https?://localhost",
+      "^https?://127\\.0\\.0\\.1",
+      "fake\\.com",
+      "petstore\\.swagger\\.io",
+      "api\\.openai\\.com/v1/",
+      "open-workflow-specification\\.org/spec/1\\.0\\.0/errors/",
+      "\\{"
+    ]
+  }
+}

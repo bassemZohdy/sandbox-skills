@@ -1,0 +1,43 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Prepare sandbox backends
+        shell: bash
+        run: |
+          # The container and bwrap isolation backends are part of the gate:
+          # install bubblewrap, allow its user namespaces on Ubuntu 24.04, and
+          # pre-pull the digest-pinned image (tests never pull images).
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          docker pull "$(python -c "import sys; sys.path.insert(0, 'plugin/skills/sandbox-run/scripts'); import sandbox_run; print(sandbox_run.PINNED_IMAGES['python'])")"
+      - name: Test
+        env:
+          REQUIRE_SANDBOX_BACKENDS: "1"
+        run: |
+          python scripts/check_skill_structure.py
+          python scripts/check_upstream.py --check-pins
+          python -m unittest discover -v -s scripts/tests
+          python -m unittest discover -v -s plugin/skills/sandbox-run/tests

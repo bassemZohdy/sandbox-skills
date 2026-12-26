@@ -1,0 +1,15 @@
+{
+  "name": "sandbox-skills",
+  "version": "0.1.0",
+  "description": "Skill that runs a command, script, or migration in an inspectable sandbox first, with a risk scan, an escape check, and a keep, discard, or promote decision.",
+  "author": {
+    "name": "Bassem Zohdy"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "skills",
+    "sandbox",
+    "dry-run",
+    "preview"
+  ]
+}

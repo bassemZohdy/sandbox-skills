@@ -1,0 +1,16 @@
+{
+  "name": "sandbox-skills",
+  "owner": {
+    "name": "Bassem Zohdy"
+  },
+  "metadata": {
+    "description": "Skill that runs a command, script, or migration in an inspectable sandbox first, with a risk scan, an escape check, and a keep, discard, or promote decision."
+  },
+  "plugins": [
+    {
+      "name": "sandbox-skills",
+      "source": "./plugin",
+      "description": "Skill that runs a command, script, or migration in an inspectable sandbox first, with a risk scan, an escape check, and a keep, discard, or promote decision."
+    }
+  ]
+}

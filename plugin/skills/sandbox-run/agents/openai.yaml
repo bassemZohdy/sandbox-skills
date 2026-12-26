@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sandbox Preview"
+  short_description: "Preview skill output safely"
+  default_prompt: "Use $sandbox-run to run this operation in an isolated sandbox and report anything that escapes."

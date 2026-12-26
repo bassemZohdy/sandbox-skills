@@ -1,5 +1,6 @@
 # Contributor notes
 
+- Open work is in `TODO.md`.
 - Skills live only in `plugin/skills/<name>/`. Read a skill's `SKILL.md` and the references it names before you change it.
 - Fix a defect where it is caused, and add a test for it there.
 - Before committing, run the commands under "Test" in `README.md`. For manifest changes also run `claude plugin validate .` and `claude plugin validate ./plugin`.
